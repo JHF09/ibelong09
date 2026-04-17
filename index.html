@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Belong - A Novel of Dreams and Identity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background: #f8f8f8;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ff6b6b;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff6b6b;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 25%, #1a1a2e 75%, #0f3460 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #f0f0f0;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* CTA Buttons */
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1a1a2e;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #ff9999);
+        }
+
+        /* Story Section */
+        .story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .story-text {
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        .story-text p {
+            margin-bottom: 1rem;
+        }
+
+        .story-visual {
+            background: linear-gradient(135deg, #ff6b6b20 0%, #ee5a6f20 100%);
+            padding: 3rem;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b6b;
+            position: relative;
+        }
+
+        .story-visual::before {
+            content: '"';
+            font-size: 4rem;
+            color: #ff6b6b;
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+
+        .story-quote {
+            font-size: 1.3rem;
+            color: #1a1a2e;
+            font-weight: 500;
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Character Section */
+        .character-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .character-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #ff6b6b;
+        }
+
+        .character-box h3 {
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .character-box p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Themes Section */
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .theme-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .theme-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .theme-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .theme-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Journey Section */
+        .journey-timeline {
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #ff6b6b;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 12px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background: #e0e0e0;
+            z-index: -1;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            flex: 1;
+        }
+
+        .timeline-content h4 {
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .story-container,
+            .character-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .themes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                padding-left: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">I Belong</div>
+            <nav>
+                <ul>
+                    <li><a href="#story">Story</a></li>
+                    <li><a href="#character">Character</a></li>
+                    <li><a href="#themes">Themes</a></li>
+                    <li><a href="#journey">Journey</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>I Belong</h1>
+            <p class="hero-subtitle">A Story of Dreams, Identity, and Proving Doubters Wrong</p>
+            <p class="tagline">"Where you come from doesn't determine where you can go"</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary">Read More</button>
+                <button class="btn btn-secondary">Explore the Journey</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Story Section -->
+        <section id="story">
+            <h2>The Story</h2>
+            <div class="story-container">
+                <div class="story-text">
+                    <p>In a world where dreams often feel out of reach, one young Bangladeshi artist dares to pursue an impossible dream: becoming a manga artist in an industry dominated by Japanese creators.</p>
+                    <p>Despite facing systemic barriers, cultural stereotypes, and constant doubt from others, our protagonist refuses to accept that he doesn't belong. With unwavering determination and raw talent, he begins to carve out his place in the manga world—proving that passion and perseverance know no borders.</p>
+                    <p>This is a story about identity, resilience, and the power of believing in yourself when nobody else does. It's about challenging the assumptions that tell us where we can and cannot go, and building a legacy in a space where you never thought you'd fit in.</p>
+                </div>
+                <div class="story-visual">
+                    <p class="story-quote">
+                        "They said I didn't belong. They were wrong. I belonged to my dream."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Character Section -->
+        <section id="character">
+            <h2>The Protagonist</h2>
+            <div class="character-container">
+                <div class="character-box">
+                    <h3>A Bangladeshi Dreamer</h3>
+                    <p>Born and raised outside the manga industry, our protagonist is a force of nature—ambitious, creative, and fiercely determined. He sees an art form he loves and refuses to accept that his background disqualifies him from mastering it.</p>
+                    <p>Despite systemic barriers and cultural assumptions, he pursues his passion relentlessly, developing his craft in isolation and pushing through rejection and doubt. His journey is one of self-belief against all odds.</p>
+                </div>
+                <div class="character-box">
+                    <h3>The Arc</h3>
+                    <p><strong>Beginning:</strong> A passionate artist with a dream nobody believes in.</p>
+                    <p><strong>Middle:</strong> Facing rejection, discrimination, and internal doubt while continuously improving his craft.</p>
+                    <p><strong>Triumph:</strong> Breaking through barriers, finding his audience, and proving that talent and determination transcend borders and expectations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Themes Section -->
+        <section id="themes">
+            <h2>Core Themes</h2>
+            <div class="themes-grid">
+                <div class="theme-card">
+                    <div class="theme-icon">🏠</div>
+                    <h3>Belonging</h3>
+                    <p>The central question: Do we truly "belong" only where others say we do? Or do we belong where our passion and talent take us?</p>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-icon">🛡️</div>
+                    <h3>Overcoming Prejudice</h3>
+                    <p>Breaking through stereotypes and systemic barriers that tell us "people like us" don't succeed in certain spaces.</p>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-icon">💪</div>
+                    <h3>Perseverance</h3>
+                    <p>The relentless pursuit of a dream despite constant setbacks, rejection, and doubt—both external and internal.</p>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-icon">🌉</div>
+                    <h3>Cultural Bridging</h3>
+                    <p>A non-Japanese creator contributing to a quintessentially Japanese art form, bringing fresh perspectives and voices to the medium.</p>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-icon">✨</div>
+                    <h3>Identity & Self-Discovery</h3>
+                    <p>Finding your place not by accepting others' limitations, but by defining yourself through your passions and achievements.</p>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-icon">🎨</div>
+                    <h3>The Power of Art</h3>
+                    <p>How creative expression can transcend cultural boundaries and create meaningful connections across the world.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Section -->
+        <section id="journey">
+            <h2>The Journey</h2>
+            <div class="journey-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>The Dream Awakens</h4>
+                        <p>A young Bangladeshi discovers his passion for manga and anime, seeing in it a creative outlet unlike anything in his world. But the question looms: can someone like him ever make it in this industry?</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>The First Obstacle</h4>
+                        <p>Facing initial rejection and skepticism from those around him, and confronting his own internalized doubts. The voices telling him "people from Bangladesh don't become manga artists" grow louder.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>The Grind</h4>
+                        <p>Determined to prove himself, he immerses himself in his craft. Long hours of drawing, studying masters, developing his unique style—all while juggling the reality of his circumstances.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Breaking Through</h4>
+                        <p>A breakthrough moment: his work catches attention. Publishers start to notice. The impossible begins to feel possible, though the struggle continues.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Defying Expectations</h4>
+                        <p>Against all odds, he secures his place in the manga industry. His success isn't just a personal victory—it's a statement that talent, passion, and determination know no borders.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Proving He Belongs</h4>
+                        <p>Finally, undeniably successful, he stands as proof that "I belong" isn't determined by where you're from—it's determined by who you are and what you're willing to fight for.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>I Belong</h3>
+            <p>A Novel of Dreams, Identity, and Breaking Barriers</p>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">Goodreads</a>
+            </div>
+            <p class="footer-text">&copy; 2026 | A Story of Perseverance and Self-Belief</p>
+        </div>
+    </footer>
+</body>
+</html>
